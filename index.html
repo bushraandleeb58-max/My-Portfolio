@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bushra Andleeb | Frontend & Full-Stack Web Developer</title>
+    <style>
+        :root {
+            --bg: #0d0f18;
+            --surface: #161927;
+            --surface-hover: #1d2134;
+            --border: #272c44;
+            --text: #f4f5f9;
+            --muted: #a2a7c0;
+            --accent: #8b5cf6;
+            --accent-soft: rgba(139, 92, 246, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        /* NAVBAR */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 15, 24, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .menu-btn {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* LAYOUT */
+        section {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 72px 20px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 640px;
+            margin-bottom: 32px;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 36px;
+            padding-top: 64px;
+            padding-bottom: 64px;
+        }
+
+        .avatar {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .hero-content {
+            flex: 1 1 340px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: #c4b5fd;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 4.5vw, 42px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin-bottom: 24px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--accent);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: var(--surface);
+        }
+
+        /* CARDS & GRIDS */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #3a4166;
+            background: var(--surface-hover);
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* SKILLS TAGS */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: #d6daf0;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        /* PROJECT FILTER & CARDS */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-links a {
+            color: #c4b5fd;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+
+        .contact-item a {
+            color: #c4b5fd;
+            text-decoration: none;
+        }
+
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 14px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 13px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        #formStatus {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #86efac;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 680px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="nav">
+            <a href="#" class="logo">Bushra<span>.</span></a>
+            <button class="menu-btn" id="menuBtn">Menu</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <img src="./BUSHRA_ANDLEEB_1800x1600.jpg" alt="Bushra Andleeb" class="avatar" />
+        <div class="hero-content">
+            <div class="badge">Available for Freelance & Web Developer Roles</div>
+            <h1>Hi, I'm <span>Bushra Andleeb</span></h1>
+            <p>
+                Frontend & Full-Stack Web Developer crafting responsive websites, dynamic web applications, and clean UI
+                prototypes that help businesses and teams stand out online.
+            </p>
+            <div class="btn-group">
+                <a href="#projects" class="btn">Explore Projects</a>
+                <a href="#contact" class="btn btn-outline">Hire / Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <span class="section-tag">About Me</span>
+        <h2>Turning Ideas Into Functional Web Experiences</h2>
+        <p class="section-desc">
+            I am a web developer focused on building clean, user-friendly, and responsive websites from
+            scratch—combining structured frontend layouts with practical backend and database functionality.
+        </p>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Frontend & UI Focus</h3>
+                <p>Mobile-first layouts, clean typography, and smooth interactive interfaces built with modern CSS and
+                    JavaScript.</p>
+            </div>
+            <div class="card">
+                <h3>Full-Stack Development</h3>
+                <p>Experience developing dynamic multi-page web apps, admin workflows, and database-backed forms and
+                    catalogs.</p>
+            </div>
+            <div class="card">
+                <h3>Reliable Delivery</h3>
+                <p>Clear communication, attention to detail, and organized code ready for deployment and future updates.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <span class="section-tag">Technical Stack</span>
+        <h2>Skills & Tools</h2>
+        <p class="section-desc">Technologies I use to design, build, and maintain web projects.</p>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Frontend Development</h3>
+                <div class="tags">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">jQuery</span>
+                    <span class="tag">Bootstrap</span>
+                    <span class="tag">Tailwind CSS</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Backend & Databases</h3>
+                <div class="tags">
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL (PDO / mysqli)</span>
+                    <span class="tag">C#</span>
+                    <span class="tag">ASP.NET Core MVC</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>CMS, Design & Workflow</h3>
+                <div class="tags">
+                    <span class="tag">WordPress</span>
+                    <span class="tag">Shopify</span>
+                    <span class="tag">Figma (UI/UX)</span>
+                    <span class="tag">Git & GitHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <span class="section-tag">Services</span>
+        <h2>How I Can Help Your Business</h2>
+        <p class="section-desc">Practical web solutions tailored for startups, local brands, and online stores.</p>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Business & Portfolio Websites</h3>
+                <p>Fast, responsive websites designed to present your brand clearly across mobile and desktop devices.
+                </p>
+            </div>
+            <div class="card">
+                <h3>E-Commerce & CMS Setup</h3>
+                <p>Custom storefronts and content-managed websites built with PHP/MySQL, WordPress, or Shopify.</p>
+            </div>
+            <div class="card">
+                <h3>UI Prototyping & Redesign</h3>
+                <p>Modernizing outdated layouts in Figma and converting designs into clean, responsive frontend code.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <span class="section-tag">Selected Work</span>
+        <h2>Featured Projects</h2>
+        <p class="section-desc">Filter by category or explore live demos and source repositories.</p>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+            <button class="filter-btn" data-filter="frontend">Frontend & UI</button>
+        </div>
+
+        <div class="grid-3" id="projectGrid">
+            <div class="card project-card" data-category="fullstack">
+                <div>
+                    <h3>Multi-Category E-Commerce Store</h3>
+                    <p>Dynamic online store with product categories, cart flow, and database-driven product management.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Bootstrap</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                </div>
+            </div>
+
+            <div class="card project-card" data-category="fullstack">
+                <div>
+                    <h3>Plant Nursery & Service Portals</h3>
+                    <p>Responsive web platforms for plant catalogs, restaurant menus, and salon appointment inquiries.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                </div>
+            </div>
+
+            <div class="card project-card" data-category="frontend">
+                <div>
+                    <h3>Interactive 3D Book Portfolio</h3>
+                    <p>Creative page-flipping personal portfolio built with 3D CSS transforms and vanilla JavaScript.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS 3D</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <span class="section-tag">Contact</span>
+        <h2>Let's Work Together</h2>
+        <p class="section-desc">Reach out for freelance projects, website builds, or frontend/full-stack developer
+            opportunities.</p>
+
+        <div class="contact-grid">
+            <div class="contact-list">
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:bushraandleeb58@example.com">bushraandleeb58@example.com</a>
+                </div>
+                <!--GitHub-->
+                <div class="contact-item">
+                    <strong>GitHub</strong>
+                    <a href="https://github.com/bushraandleeb58-max" target="_blank"
+                        rel="noopener noreferrer">github.com/bushraandleeb58-max</a>
+                </div>
+
+                <!--LinkedIn-->
+                <div class="contact-item">
+                    <strong>LinkedIn</strong>
+                    <a href="https://www.linkedin.com/in/bushra-andleeb-006949381" target="_blank"
+                        rel="noopener noreferrer">linkedin.com/in/bushra-andleeb-006949381</a>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Location</strong>
+                    <span>Hyderabad, Sindh, Pakistan (Open to Remote & Local Work)</span>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <input type="text" id="senderName" placeholder="Your Name" required />
+                <input type="email" id="senderEmail" placeholder="Your Email" required />
+                <textarea id="senderMessage" rows="4" placeholder="Tell me about your project or role..."
+                    required></textarea>
+                <button type="submit" class="btn">Send Message via Email</button>
+                <p id="formStatus"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Bushra Andleeb. Built with HTML, CSS & JavaScript.</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+            });
+        });
+
+        // Project Category Filter
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const projectCards = document.querySelectorAll(".project-card");
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const filter = btn.dataset.filter;
+                projectCards.forEach((card) => {
+                    if (filter === "all" || card.dataset.category === filter) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // Contact Form -> Opens Pre-filled Email Client
+        const contactForm = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("senderName").value.trim();
+            const email = document.getElementById("senderEmail").value.trim();
+            const message = document.getElementById("senderMessage").value.trim();
+
+            const recipient = "bushra.andleeb@example.com"; // <-- Apna real email yahan likhein
+            const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+            formStatus.textContent = "Opening your email app to send the message...";
+            contactForm.reset();
+        });
+    </script>
+</body>
+
+</html>
